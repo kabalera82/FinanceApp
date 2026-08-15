@@ -1,0 +1,61 @@
+# PERSONALIZACIONES ---------------------------------------------------------
+
+# Logs ----------------------------------------------------------------------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# NODE dependencias ---------------------------------------------------------
+node_modules
+dist
+dist-ssr
+*.local
+
+# ARCHIVOS DE ENTORNO -------------------------------------------------------
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# CARPETAS DEL EDITOR & ARCHIVOS DEL SO -------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# HERRAMIENTAS DE IA Y DESARROLLO -------------------------------------------
+.cursor/
+.cursorrules.local
+.cline/
+.roo/
+.windsurf/
+.copilot/
+.continue/
+*.prompt.local
+*.ai/
+.atl/
+
+# TESTING & COBERTURA -------------------------------------------------------
+coverage
+.nyc_output
+cypress/videos
+cypress/screenshots
+
+# TEMPORAL & CACHE ----------------------------------------------------------
+.cache
+.turbo
+.parcel-cache
+.eslintcache
+.stylelintcache
