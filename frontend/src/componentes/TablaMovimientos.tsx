@@ -1,5 +1,15 @@
-import { FilaMovimiento } from './FilaMovimiento.jsx';
-import { Estado } from './Estado.jsx';
+import { FilaMovimiento } from './FilaMovimiento.tsx'
+import { Estado } from './Estado.tsx'
+import type { Movimiento } from '../lib/resumen.ts'
+
+interface TablaProps {
+  movimientos: Movimiento[]
+  vacio?: string
+  editable?: boolean
+  onEliminar?: (id: number) => void
+  eliminandoId?: number | null
+  volverA?: string
+}
 
 export function TablaMovimientos({
   movimientos,
@@ -7,12 +17,11 @@ export function TablaMovimientos({
   editable = false,
   onEliminar,
   eliminandoId = null,
-  volverA
-}) {
-  if (!movimientos.length) return <Estado tipo="vacio" mensaje={vacio} />;
+  volverA,
+}: TablaProps) {
+  if (!movimientos.length) return <Estado tipo="vacio" mensaje={vacio} />
 
-  // Más reciente primero, sin mutar el array del contexto
-  const ordenados = [...movimientos].reverse();
+  const ordenados = [...movimientos].reverse()
 
   return (
     <table className="tabla">
@@ -38,5 +47,5 @@ export function TablaMovimientos({
         ))}
       </tbody>
     </table>
-  );
+  )
 }

@@ -1,21 +1,22 @@
-import { Link } from 'react-router-dom';
-import { useDatos } from '../hooks/useDatos.js';
-import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
-import { Tarjeta } from '../componentes/Tarjeta.jsx';
-import { LineaSaldo } from '../componentes/LineaSaldo.jsx';
-import { TablaMovimientos } from '../componentes/TablaMovimientos.jsx';
-import { Estado } from '../componentes/Estado.jsx';
-import { enMes } from '../componentes/formato.js';
+import { Link } from 'react-router-dom'
+
+import { useDatos } from '../hooks/useDatos.ts'
+import { useTitulo } from '../hooks/useTitulo.ts'
+import { Tarjeta } from '../componentes/Tarjeta.tsx'
+import { LineaSaldo } from '../componentes/LineaSaldo.tsx'
+import { TablaMovimientos } from '../componentes/TablaMovimientos.tsx'
+import { Estado } from '../componentes/Estado.tsx'
+import { enMes } from '../lib/formato.ts'
 
 export default function Panel() {
-  const { movimientos, cargando, error, cargar, meses, resumen } = useDatos();
-  const mesActual = meses[0] || null;
-  const datos = resumen(mesActual);
+  const { movimientos, cargando, error, cargar, meses, resumen } = useDatos()
+  const mesActual = meses[0] || null
+  const datos = resumen(mesActual)
 
-  const tono = movimientos.length ? (datos.ahorro >= 0 ? 'positivo' : 'negativo') : null;
-  useDocumentTitle('Panel', tono);
+  const tono = movimientos.length ? (datos.ahorro >= 0 ? 'positivo' : 'negativo') : null
+  useTitulo('Panel', tono)
 
-  if (cargando) return <Estado tipo="cargando" mensaje="Cargando movimientos…" />;
+  if (cargando) return <Estado tipo="cargando" mensaje="Cargando movimientos…" />
 
   if (error) {
     return (
@@ -23,12 +24,12 @@ export default function Panel() {
         tipo="error"
         mensaje={error}
         accion={
-          <button className="boton" onClick={() => cargar()} type="button">
+          <button className="boton" onClick={() => void cargar()} type="button">
             Reintentar
           </button>
         }
       />
-    );
+    )
   }
 
   if (!movimientos.length) {
@@ -42,14 +43,14 @@ export default function Panel() {
           </Link>
         }
       />
-    );
+    )
   }
 
   return (
     <>
-      <LineaSaldo movimientos={movimientos} tono={tono} />
+      <LineaSaldo movimientos={movimientos} tono={datos.ahorro >= 0 ? 'positivo' : 'negativo'} />
 
-      <h2 className="titulo-seccion">{enMes(mesActual)}</h2>
+      <h2 className="titulo-seccion">{enMes(mesActual!)}</h2>
 
       <div className="rejilla">
         <Tarjeta etiqueta="Ingresos" importe={datos.ingresos} tono="positivo" />
@@ -69,5 +70,5 @@ export default function Panel() {
         Ver todos los movimientos
       </Link>
     </>
-  );
+  )
 }

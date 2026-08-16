@@ -1,10 +1,10 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom'
 
 const RUTAS = [
   { a: '/', texto: 'Panel', exacta: true },
   { a: '/movimientos', texto: 'Movimientos' },
-  { a: '/nuevo', texto: 'Anotar' }
-];
+  { a: '/nuevo', texto: 'Anotar' },
+]
 
 export function Nav() {
   return (
@@ -20,5 +20,5 @@ export function Nav() {
         </NavLink>
       ))}
     </nav>
-  );
+  )
 }

@@ -1,58 +1,58 @@
-import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useDatos } from '../hooks/useDatos.js';
-import { useAccion } from '../hooks/useAccion.js';
-import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
-import { Campo } from '../componentes/Campo.jsx';
-import { Estado } from '../componentes/Estado.jsx';
+import { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+
+import { useDatos } from '../hooks/useDatos.ts'
+import { useAccion } from '../hooks/useAccion.ts'
+import { useTitulo } from '../hooks/useTitulo.ts'
+import { Campo } from '../componentes/Campo.tsx'
+import { Estado } from '../componentes/Estado.tsx'
 
 function fechaLocal(fecha = new Date()) {
-  const desplazamiento = fecha.getTimezoneOffset() * 60_000;
-  return new Date(fecha.getTime() - desplazamiento).toISOString().slice(0, 10);
+  const desplazamiento = fecha.getTimezoneOffset() * 60_000
+  return new Date(fecha.getTime() - desplazamiento).toISOString().slice(0, 10)
 }
 
-const HOY = fechaLocal();
-
 export default function NuevoMovimiento() {
-  const { id } = useParams();
-  const { movimientos, categorias, cargando, error, cargar, anadir, actualizar } = useDatos();
-  const { ejecutar, error: fallo } = useAccion();
-  const navegar = useNavigate();
-  const ubicacion = useLocation();
-  const modoEdicion = id !== undefined;
-  const idNumerico = Number(id);
-  const movimiento = movimientos.find((item) => item.id === idNumerico);
-  const volverA = ubicacion.state?.volverA || '/movimientos';
+  const { id } = useParams()
+  const { movimientos, categorias, cargando, error, cargar, anadir, actualizar } = useDatos()
+  const { ejecutar, error: fallo } = useAccion()
+  const navegar = useNavigate()
+  const ubicacion = useLocation()
+  const modoEdicion = id !== undefined
+  const idNumerico = Number(id)
+  const movimiento = movimientos.find((item) => item.id === idNumerico)
+  const volverA = (ubicacion.state as { volverA?: string })?.volverA || '/movimientos'
+  const hoy = fechaLocal()
 
-  useDocumentTitle(modoEdicion ? 'Editar movimiento' : 'Nuevo movimiento');
+  useTitulo(modoEdicion ? 'Editar movimiento' : 'Nuevo movimiento')
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm({
-    defaultValues: { fecha: HOY, descripcion: '', categoria: '', importe: '' }
-  });
+    defaultValues: { fecha: hoy, descripcion: '', categoria: '', importe: '' },
+  })
 
   useEffect(() => {
-    if (!movimiento) return;
+    if (!movimiento) return
     reset({
       fecha: movimiento.fecha,
       descripcion: movimiento.descripcion,
       categoria: movimiento.categoria,
-      importe: movimiento.ingresos || movimiento.gastos
-    });
-  }, [movimiento, reset]);
+      importe: String(movimiento.ingresos || movimiento.gastos),
+    })
+  }, [movimiento, reset])
 
-  const enviar = async (datos) => {
+  const enviar = async (datos: Record<string, unknown>) => {
     const ok = await ejecutar(async () => {
-      if (modoEdicion) await actualizar(idNumerico, datos);
-      else await anadir(datos);
-    });
-    if (ok) navegar(volverA);
-  };
+      if (modoEdicion) await actualizar(idNumerico, datos)
+      else await anadir(datos)
+    })
+    if (ok) void navegar(volverA)
+  }
 
   if (cargando) {
     return (
@@ -60,7 +60,7 @@ export default function NuevoMovimiento() {
         tipo="cargando"
         mensaje={modoEdicion ? 'Cargando movimiento…' : 'Cargando formulario…'}
       />
-    );
+    )
   }
 
   if (error) {
@@ -69,20 +69,20 @@ export default function NuevoMovimiento() {
         tipo="error"
         mensaje={error}
         accion={
-          <button className="boton" onClick={() => cargar()} type="button">
+          <button className="boton" onClick={() => void cargar()} type="button">
             Reintentar
           </button>
         }
       />
-    );
+    )
   }
 
   if (modoEdicion && (!Number.isInteger(idNumerico) || idNumerico <= 0 || !movimiento)) {
-    return <Estado tipo="error" mensaje="El movimiento solicitado no existe." />;
+    return <Estado tipo="error" mensaje="El movimiento solicitado no existe." />
   }
 
   return (
-    <form className="formulario" onSubmit={handleSubmit(enviar)} noValidate>
+    <form className="formulario" onSubmit={(e) => void handleSubmit(enviar)(e)} noValidate>
       <h2 className="titulo-seccion">
         {modoEdicion ? 'Editar movimiento' : 'Anotar un movimiento'}
       </h2>
@@ -90,7 +90,7 @@ export default function NuevoMovimiento() {
       <Campo
         etiqueta="Fecha"
         type="date"
-        max={HOY}
+        max={hoy}
         error={errors.fecha?.message}
         {...register('fecha', { required: 'Indica la fecha' })}
       />
@@ -116,8 +116,8 @@ export default function NuevoMovimiento() {
         error={errors.descripcion?.message}
         {...register('descripcion', {
           required: 'Escribe una descripción',
-          validate: (valor) => Boolean(valor.trim()) || 'Escribe una descripción',
-          maxLength: { value: 200, message: 'Máximo 200 caracteres' }
+          validate: (valor: string) => Boolean(valor.trim()) || 'Escribe una descripción',
+          maxLength: { value: 200, message: 'Máximo 200 caracteres' },
         })}
       />
 
@@ -132,7 +132,7 @@ export default function NuevoMovimiento() {
         {...register('importe', {
           required: 'Indica el importe',
           valueAsNumber: true,
-          min: { value: 0.01, message: 'El importe debe ser mayor que cero' }
+          min: { value: 0.01, message: 'El importe debe ser mayor que cero' },
         })}
       />
 
@@ -147,5 +147,5 @@ export default function NuevoMovimiento() {
         </Link>
       </div>
     </form>
-  );
+  )
 }

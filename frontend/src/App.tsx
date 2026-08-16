@@ -1,9 +1,10 @@
-import { Link, Route, Routes } from 'react-router-dom';
-import { Layout } from './componentes/Layout.jsx';
-import Panel from './pages/Panel.jsx';
-import Movimientos from './pages/Movimientos.jsx';
-import NuevoMovimiento from './pages/NuevoMovimiento.jsx';
-import { Estado } from './componentes/Estado.jsx';
+import { Link, Route, Routes } from 'react-router-dom'
+
+import { Layout } from './componentes/Layout.tsx'
+import { Estado } from './componentes/Estado.tsx'
+import Panel from './paginas/Panel.tsx'
+import Movimientos from './paginas/Movimientos.tsx'
+import NuevoMovimiento from './paginas/NuevoMovimiento.tsx'
 
 export default function App() {
   return (
@@ -29,5 +30,5 @@ export default function App() {
         />
       </Route>
     </Routes>
-  );
+  )
 }

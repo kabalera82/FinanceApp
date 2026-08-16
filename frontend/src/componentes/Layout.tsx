@@ -1,5 +1,6 @@
-import { Outlet } from 'react-router-dom';
-import { Nav } from './Nav.jsx';
+import { Outlet } from 'react-router-dom'
+
+import { Nav } from './Nav.tsx'
 
 export function Layout() {
   return (
@@ -15,5 +16,5 @@ export function Layout() {
         <Outlet />
       </main>
     </div>
-  );
+  )
 }
