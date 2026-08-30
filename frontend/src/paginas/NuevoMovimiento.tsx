@@ -2,31 +2,40 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 
-import { useDatos } from '../hooks/useDatos.ts'
+import { useDatos, type DatosHook } from '../hooks/useDatos.ts'
 import { useAccion } from '../hooks/useAccion.ts'
 import { useTitulo } from '../hooks/useTitulo.ts'
+import type { Movimiento } from '../lib/resumen.ts'
 import { Campo } from '../componentes/Campo.tsx'
 import { Estado } from '../componentes/Estado.tsx'
 
+// Calcula la fecha local de hoy (o de la fecha recibida) en formato AAAA-MM-DD, corrigiendo el desfase de zona horaria del navegador.
 function fechaLocal(fecha = new Date()) {
   const desplazamiento = fecha.getTimezoneOffset() * 60_000
   return new Date(fecha.getTime() - desplazamiento).toISOString().slice(0, 10)
 }
 
+// Página de formulario para crear un movimiento nuevo o editar uno existente, según si la URL trae un id.
 export default function NuevoMovimiento() {
+  // Id del movimiento a editar, presente solo en la ruta de edición
   const { id } = useParams()
-  const { movimientos, categorias, cargando, error, cargar, anadir, actualizar } = useDatos()
+  const datos: DatosHook = useDatos()
+  const { movimientos, categorias, cargando, error, cargar, anadir, actualizar } = datos
   const { ejecutar, error: fallo } = useAccion()
   const navegar = useNavigate()
   const ubicacion = useLocation()
+  // Estamos en modo edición cuando la ruta trae un id
   const modoEdicion = id !== undefined
   const idNumerico = Number(id)
-  const movimiento = movimientos.find((item) => item.id === idNumerico)
+  // Buscamos el movimiento correspondiente al id, si estamos editando
+  const movimiento: Movimiento | undefined = movimientos.find((item) => item.id === idNumerico)
+  // Ruta a la que volver tras guardar, recordada en el estado de navegación o, por defecto, el listado
   const volverA = (ubicacion.state as { volverA?: string })?.volverA || '/movimientos'
   const hoy = fechaLocal()
 
   useTitulo(modoEdicion ? 'Editar movimiento' : 'Nuevo movimiento')
 
+  // Configuramos el formulario con react-hook-form, con la fecha de hoy y campos vacíos como valores por defecto
   const {
     register,
     handleSubmit,
@@ -37,7 +46,9 @@ export default function NuevoMovimiento() {
   })
 
   useEffect(() => {
+    // Si aún no tenemos el movimiento a editar, no rellenamos el formulario
     if (!movimiento) return
+    // Rellenamos el formulario con los datos del movimiento encontrado, convirtiendo el importe a texto
     reset({
       fecha: movimiento.fecha,
       descripcion: movimiento.descripcion,
@@ -46,6 +57,7 @@ export default function NuevoMovimiento() {
     })
   }, [movimiento, reset])
 
+  // Envía el formulario: actualiza el movimiento si estamos editando, o crea uno nuevo; si todo fue bien, navega de vuelta.
   const enviar = async (datos: Record<string, unknown>) => {
     const ok = await ejecutar(async () => {
       if (modoEdicion) await actualizar(idNumerico, datos)
@@ -55,6 +67,7 @@ export default function NuevoMovimiento() {
   }
 
   if (cargando) {
+    // Mientras se cargan los datos necesarios, mostramos un mensaje distinto según si editamos o creamos
     return (
       <Estado
         tipo="cargando"
@@ -64,6 +77,7 @@ export default function NuevoMovimiento() {
   }
 
   if (error) {
+    // Si la carga falló, mostramos el error con un botón para reintentar
     return (
       <Estado
         tipo="error"
@@ -78,6 +92,7 @@ export default function NuevoMovimiento() {
   }
 
   if (modoEdicion && (!Number.isInteger(idNumerico) || idNumerico <= 0 || !movimiento)) {
+    // En modo edición, si el id no es válido o no corresponde a ningún movimiento, avisamos de que no existe
     return <Estado tipo="error" mensaje="El movimiento solicitado no existe." />
   }
 
@@ -87,6 +102,7 @@ export default function NuevoMovimiento() {
         {modoEdicion ? 'Editar movimiento' : 'Anotar un movimiento'}
       </h2>
 
+      {/* Campo de fecha, limitado a hoy como máximo, registrado como obligatorio */}
       <Campo
         etiqueta="Fecha"
         type="date"
@@ -95,6 +111,7 @@ export default function NuevoMovimiento() {
         {...register('fecha', { required: 'Indica la fecha' })}
       />
 
+      {/* Selector de categoría, obligatorio, con las opciones cargadas desde el contexto */}
       <Campo
         etiqueta="Categoría"
         as="select"
@@ -109,6 +126,7 @@ export default function NuevoMovimiento() {
         ))}
       </Campo>
 
+      {/* Campo de descripción, obligatorio, no vacío tras recortar espacios y con longitud máxima */}
       <Campo
         etiqueta="Descripción"
         type="text"
@@ -121,6 +139,7 @@ export default function NuevoMovimiento() {
         })}
       />
 
+      {/* Campo de importe numérico, obligatorio y mayor que cero, convertido automáticamente a número */}
       <Campo
         etiqueta="Importe"
         type="number"
@@ -139,6 +158,7 @@ export default function NuevoMovimiento() {
       {fallo && <Estado tipo="error" mensaje={fallo} />}
 
       <div className="formulario__acciones">
+        {/* Botón de envío: se deshabilita mientras se está guardando y cambia su texto según el modo y el progreso */}
         <button className="boton boton--principal" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Guardando…' : modoEdicion ? 'Guardar cambios' : 'Guardar movimiento'}
         </button>
