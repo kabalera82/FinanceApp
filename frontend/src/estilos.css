@@ -17,12 +17,14 @@
   --margen: clamp(1rem, 4vw, 2.5rem);
 }
 
+/* Aplicamos box-sizing: border-box a todos los elementos para que padding y borde no aumenten el tamaño declarado */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Estilos base del cuerpo: tipografía, color de fondo y suavizado de fuente */
 body {
   margin: 0;
   background: var(--papel);
@@ -33,6 +35,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Estilo del foco visible al navegar con teclado */
 :focus-visible {
   /* Doble anillo: blanco sobre fondos oscuros y tinta sobre fondos claros. */
   outline: 2px solid var(--papel-alto);
@@ -41,12 +44,14 @@ body {
 }
 
 /* ---------- Estructura ---------- */
+/* Contenedor raíz de la aplicación: ocupa toda la altura de la ventana en columna */
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+/* Cabecera con fondo oscuro que agrupa la marca y la navegación */
 .cabecera {
   background: var(--tinta);
   color: var(--papel);
@@ -57,6 +62,7 @@ body {
   gap: 0.75rem;
 }
 
+/* Nombre de la marca en la cabecera */
 .marca {
   margin: 0;
   font-family: var(--display);
@@ -64,16 +70,19 @@ body {
   font-size: 1.35rem;
   letter-spacing: -0.01em;
 }
+/* Parte destacada del nombre de la marca ("de casa") en color ocre */
 .marca span {
   color: var(--ocre);
   font-weight: 500;
 }
 
+/* Contenedor de los enlaces de navegación */
 .nav {
   display: flex;
   gap: 0.25rem;
 }
 
+/* Estilo base de cada enlace de navegación */
 .nav__enlace {
   color: rgba(243, 245, 247, 0.72);
   text-decoration: none;
@@ -83,15 +92,18 @@ body {
   border-radius: var(--radio);
   border-bottom: 2px solid transparent;
 }
+/* Resalta el enlace al pasar el ratón por encima */
 .nav__enlace:hover {
   color: var(--papel);
   background: rgba(255, 255, 255, 0.07);
 }
+/* Marca visualmente el enlace de la página actualmente activa */
 .nav__enlace--activo {
   color: var(--papel);
   border-bottom-color: var(--ocre);
 }
 
+/* Área de contenido principal, centrada y con ancho máximo */
 .contenido {
   flex: 1;
   width: 100%;
@@ -100,6 +112,7 @@ body {
   padding: var(--margen);
 }
 
+/* Título de cada sección de contenido */
 .titulo-seccion {
   font-family: var(--display);
   font-weight: 500;
@@ -109,11 +122,13 @@ body {
   border-bottom: 1px solid var(--linea);
   text-transform: capitalize;
 }
+/* Quitamos el margen superior cuando el título es el primer elemento del contenido */
 .titulo-seccion:first-child {
   margin-top: 0;
 }
 
 /* ---------- Línea de saldo (elemento distintivo) ---------- */
+/* Contenedor de la figura del gráfico de saldo */
 .linea {
   margin: 0;
   background: var(--papel-alto);
@@ -122,6 +137,7 @@ body {
   padding: 1.25rem;
 }
 
+/* Pie de la figura, con la etiqueta y la cifra final en los extremos */
 .linea__pie {
   display: flex;
   flex-wrap: wrap;
@@ -134,6 +150,7 @@ body {
   color: var(--tinta-suave);
 }
 
+/* Cifra destacada del saldo final */
 .linea__cifra {
   font-family: var(--cifras);
   font-size: clamp(1.6rem, 6vw, 2.4rem);
@@ -142,18 +159,21 @@ body {
   color: var(--tinta);
 }
 
+/* Lienzo SVG donde se dibuja la línea de evolución */
 .linea__svg {
   display: block;
   width: 100%;
   height: clamp(80px, 18vw, 140px);
   margin-top: 0.75rem;
 }
+/* Línea de referencia horizontal en el valor cero */
 .linea__cero {
   stroke: var(--linea);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
+/* Trazo principal de la evolución del saldo, con animación de dibujado */
 .linea__trazo {
   fill: none;
   stroke: var(--ocre);
@@ -165,6 +185,7 @@ body {
   animation: trazar 1.1s ease-out;
 }
 
+/* Animación que revela el trazo progresivamente, de extremo a extremo */
 @keyframes trazar {
   from {
     stroke-dashoffset: 1200;
@@ -174,6 +195,7 @@ body {
   }
 }
 
+/* Desactivamos la animación del trazo si el usuario prefiere movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .linea__trazo {
     animation: none;
@@ -181,12 +203,14 @@ body {
 }
 
 /* ---------- Tarjetas ---------- */
+/* Rejilla que organiza las tarjetas resumen, una columna en pantallas pequeñas */
 .rejilla {
   display: grid;
   gap: 0.75rem;
   grid-template-columns: 1fr;
 }
 
+/* Contenedor visual de cada tarjeta */
 .tarjeta {
   background: var(--papel-alto);
   border: 1px solid var(--linea);
@@ -194,6 +218,7 @@ body {
   padding: 0.9rem 1rem;
 }
 
+/* Etiqueta descriptiva de la tarjeta */
 .tarjeta__etiqueta {
   margin: 0;
   font-size: 0.7rem;
@@ -203,6 +228,7 @@ body {
   color: var(--tinta-suave);
 }
 
+/* Cifra principal de la tarjeta */
 .tarjeta__cifra {
   margin: 0.3rem 0 0;
   font-family: var(--cifras);
@@ -210,13 +236,16 @@ body {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
+/* Color de la cifra cuando el tono es positivo */
 .tarjeta__cifra--positivo {
   color: var(--ingreso);
 }
+/* Color de la cifra cuando el tono es negativo */
 .tarjeta__cifra--negativo {
   color: var(--gasto);
 }
 
+/* Nota adicional bajo la cifra de la tarjeta */
 .tarjeta__nota {
   margin: 0.2rem 0 0;
   font-size: 0.78rem;
@@ -224,6 +253,7 @@ body {
 }
 
 /* ---------- Tabla ---------- */
+/* Estilo general de la tabla de movimientos */
 .tabla {
   width: 100%;
   border-collapse: collapse;
@@ -233,6 +263,7 @@ body {
   overflow: hidden;
 }
 
+/* Cabeceras de columna de la tabla */
 .tabla th {
   text-align: left;
   font-size: 0.7rem;
@@ -244,35 +275,44 @@ body {
   border-bottom: 1px solid var(--linea);
 }
 
+/* Celdas de datos de la tabla */
 .tabla td {
   padding: 0.7rem 0.85rem;
   border-bottom: 1px solid var(--linea);
 }
+/* Quitamos el borde inferior de la última fila */
 .tabla tr:last-child td {
   border-bottom: none;
 }
 
+/* Estilo común de las celdas numéricas: fuente monoespaciada y sin salto de línea */
 .cifra {
   font-family: var(--cifras);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Alineamos a la derecha las cifras que no son la primera columna */
 .tabla .cifra:not(:first-child) {
   text-align: right;
 }
+/* Color de los importes positivos */
 .positivo {
   color: var(--ingreso);
 }
+/* Color de los importes negativos */
 .negativo {
   color: var(--gasto);
 }
+/* Color atenuado para la columna de saldo */
 .saldo {
   color: var(--tinta-suave);
 }
 
+/* La descripción del movimiento ocupa su propia línea */
 .fila__descripcion {
   display: block;
 }
+/* La categoría se muestra debajo de la descripción, en tono atenuado */
 .fila__categoria {
   display: block;
   font-size: 0.75rem;
@@ -280,12 +320,14 @@ body {
 }
 
 /* ---------- Filtro ---------- */
+/* Contenedor del filtro de mes, en columna por defecto */
 .filtro {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   margin-bottom: 1.25rem;
 }
+/* Texto de recuento de movimientos filtrados */
 .filtro__recuento {
   margin: 0.2rem 0 0;
   font-size: 0.82rem;
@@ -293,9 +335,11 @@ body {
 }
 
 /* ---------- Formulario ---------- */
+/* Ancho máximo del formulario de alta/edición */
 .formulario {
   max-width: 30rem;
 }
+/* Contenedor de cada campo del formulario */
 .campo {
   margin: 0 0 1rem;
   display: flex;
@@ -303,6 +347,7 @@ body {
   gap: 0.3rem;
 }
 
+/* Etiqueta de cada campo del formulario */
 .campo__etiqueta {
   font-size: 0.7rem;
   font-weight: 600;
@@ -311,6 +356,7 @@ body {
   color: var(--tinta-suave);
 }
 
+/* Estilo del control (input/select/textarea) del campo */
 .campo__control {
   font: inherit;
   color: inherit;
@@ -320,23 +366,28 @@ body {
   border-radius: var(--radio);
   width: 100%;
 }
+/* Resaltamos el borde cuando el control tiene el foco */
 .campo__control:focus {
   border-color: var(--ocre);
 }
+/* Borde en color de error cuando el campo es inválido */
 .campo__control--error {
   border-color: var(--gasto);
 }
+/* Estilo del mensaje de error del campo */
 .campo__error {
   font-size: 0.8rem;
   color: var(--gasto);
 }
 
+/* Contenedor de los botones de acción del formulario */
 .formulario__acciones {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
+/* Estilo base compartido por todos los botones */
 .boton {
   display: inline-block;
   font: inherit;
@@ -349,33 +400,41 @@ body {
   text-decoration: none;
   cursor: pointer;
 }
+/* Fondo sutil al pasar el ratón sobre el botón */
 .boton:hover {
   background: rgba(27, 42, 74, 0.06);
 }
+/* Apariencia de botón deshabilitado */
 .boton:disabled {
   opacity: 0.6;
   cursor: progress;
 }
 
+/* Variante de botón principal, con fondo sólido y ancho completo */
 .boton--principal {
   background: var(--tinta);
   color: var(--papel);
   width: 100%;
 }
+/* Fondo más oscuro del botón principal al pasar el ratón */
 .boton--principal:hover {
   background: #24365d;
 }
+/* Variante compacta del botón, usada en las acciones de fila */
 .boton--compacto {
   padding: 0.3rem 0.55rem;
   font-size: 0.78rem;
 }
+/* Variante de botón para acciones destructivas (eliminar) */
 .boton--peligro {
   border-color: var(--gasto);
   color: var(--gasto);
 }
+/* Fondo sutil en color de peligro al pasar el ratón */
 .boton--peligro:hover {
   background: rgba(163, 59, 42, 0.08);
 }
+/* Alinea a la derecha los botones de acciones de cada fila */
 .fila__acciones {
   display: flex;
   justify-content: flex-end;
@@ -383,6 +442,7 @@ body {
 }
 
 /* ---------- Estados ---------- */
+/* Contenedor centrado para los mensajes de estado (vacío, error, cargando) */
 .estado {
   background: var(--papel-alto);
   border: 1px solid var(--linea);
@@ -395,31 +455,37 @@ body {
   align-items: center;
   gap: 0.75rem;
 }
+/* Quitamos el margen por defecto del párrafo del mensaje */
 .estado p {
   margin: 0;
 }
+/* Variante de estado de error, con borde y color en rojo */
 .estado--error {
   border-color: var(--gasto);
   color: var(--gasto);
 }
 
+/* Indicador animado que se muestra durante el estado de carga */
 .estado__pulso {
   width: 1.6rem;
   height: 2px;
   background: var(--ocre);
   animation: pulso 1s ease-in-out infinite;
 }
+/* Animación de parpadeo del indicador de carga */
 @keyframes pulso {
   50% {
     opacity: 0.25;
   }
 }
+/* Desactivamos la animación del indicador si el usuario prefiere movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .estado__pulso {
     animation: none;
   }
 }
 
+/* Enlace de "ver más" bajo el resumen del panel */
 .enlace-mas {
   display: inline-block;
   margin-top: 1rem;
@@ -429,6 +495,7 @@ body {
 }
 
 /* ---------- Responsive: la tabla se vuelve tarjetas en móvil ---------- */
+/* En pantallas estrechas, convertimos la tabla en un listado de bloques apilados */
 @media (max-width: 600px) {
   .tabla,
   .tabla tbody,
@@ -437,6 +504,7 @@ body {
     display: block;
     width: 100%;
   }
+  /* Ocultamos visualmente la cabecera de la tabla mantenerla accesible para lectores de pantalla */
   .tabla thead {
     position: absolute;
     width: 1px;
@@ -445,14 +513,17 @@ body {
     clip: rect(0 0 0 0);
   }
 
+  /* Cada fila se separa con un borde inferior a modo de tarjeta */
   .tabla tr {
     border-bottom: 1px solid var(--linea);
     padding: 0.6rem 0.85rem;
   }
+  /* Quitamos el borde de la última fila */
   .tabla tr:last-child {
     border-bottom: none;
   }
 
+  /* Cada celda se muestra como una línea con la etiqueta a la izquierda y el valor a la derecha */
   .tabla td {
     border: none;
     padding: 0.15rem 0;
@@ -460,6 +531,7 @@ body {
     justify-content: space-between;
     gap: 1rem;
   }
+  /* Generamos la etiqueta de cada celda a partir del atributo data-etiqueta */
   .tabla td::before {
     content: attr(data-etiqueta);
     font-size: 0.7rem;
@@ -467,34 +539,43 @@ body {
     text-transform: uppercase;
     color: var(--tinta-suave);
   }
+  /* Mantenemos alineadas a la derecha las cifras que no son la primera columna */
   .tabla .cifra:not(:first-child) {
     text-align: right;
   }
+  /* En móvil mostramos la categoría en línea junto a la descripción */
   .fila__categoria {
     display: inline;
   }
 }
 
+/* A partir de este ancho recuperamos la disposición en varias columnas y filas */
 @media (min-width: 601px) {
+  /* La rejilla de tarjetas pasa a tres columnas */
   .rejilla {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* El filtro se dispone en fila en lugar de en columna */
   .filtro {
     flex-direction: row;
     align-items: center;
     gap: 0.75rem;
   }
+  /* El selector de mes recupera su ancho natural */
   .filtro .campo__control {
     width: auto;
   }
+  /* El recuento se empuja al final de la fila del filtro */
   .filtro__recuento {
     margin-left: auto;
   }
+  /* El botón principal deja de ocupar todo el ancho */
   .boton--principal {
     width: auto;
   }
 }
 
+/* A partir de este ancho la cabecera pasa a distribuirse en fila */
 @media (min-width: 800px) {
   .cabecera {
     flex-direction: row;

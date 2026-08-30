@@ -1,5 +1,6 @@
 import { enEuros } from '../lib/formato.ts'
 
+// Props de la tarjeta: la etiqueta descriptiva, el importe a mostrar, el tono de color y una nota opcional
 interface TarjetaProps {
   etiqueta: string
   importe: number
@@ -7,6 +8,7 @@ interface TarjetaProps {
   nota?: string
 }
 
+// Tarjeta resumen que muestra una etiqueta, un importe formateado en euros con un color según el tono, y una nota opcional.
 export function Tarjeta({ etiqueta, importe, tono = 'neutro', nota }: TarjetaProps) {
   return (
     <article className="tarjeta">

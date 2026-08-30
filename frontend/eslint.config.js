@@ -6,13 +6,16 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 
+// Configuración de ESLint: combina las reglas recomendadas de JS y TypeScript con reglas específicas de React y las excepciones de Prettier.
 export default tseslint.config(
+  // Excluimos del análisis las carpetas generadas o de dependencias
   { ignores: ['dist', 'node_modules', 'coverage', 'build'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
 
   {
+    // Reglas aplicadas a los ficheros TypeScript y TSX del proyecto
     files: ['**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks, 'react-refresh': reactRefresh },
     languageOptions: {
@@ -45,6 +48,7 @@ export default tseslint.config(
   },
 
   {
+    // Para los ficheros JS/MJS desactivamos el chequeo de tipos, ya que no forman parte del proyecto TypeScript
     files: ['**/*.{js,mjs}'],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { globals: globals.browser },
@@ -52,6 +56,7 @@ export default tseslint.config(
 
   // Archivos CommonJS del propio repo (configs de herramientas): module/require son globales de Node
   {
+    // Para los ficheros CommonJS del repo, usamos el sistema de módulos y los globales propios de Node
     files: ['**/*.cjs'],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: {
@@ -60,5 +65,6 @@ export default tseslint.config(
     },
   },
 
+  // Aplicamos al final la configuración de Prettier para desactivar las reglas de formato que puedan chocar con él
   prettier,
 )

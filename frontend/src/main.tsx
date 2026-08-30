@@ -6,6 +6,7 @@ import { MovimientosProvider } from './contexto/MovimientosContext.tsx'
 import App from './App.tsx'
 import './estilos.css'
 
+// Montamos la aplicación en el elemento con id "root", envolviéndola en modo estricto, el enrutador y el proveedor de movimientos.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
