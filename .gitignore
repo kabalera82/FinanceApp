@@ -46,6 +46,7 @@ Thumbs.db
 *.prompt.local
 *.ai/
 .atl/
+.claude/
 
 # TESTING & COBERTURA -------------------------------------------------------
 coverage

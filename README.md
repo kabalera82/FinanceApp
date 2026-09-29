@@ -25,9 +25,9 @@ Una aplicación web sencilla para llevar el control de ingresos y gastos sin dep
 
 ```text
 Finapp/
-├── frontend/              # Interfaz web
-├── backend/finanzas-api/  # API y almacenamiento CSV
-└── docs/                  # Guías y documentación técnica
+├── frontend/  # Interfaz web
+├── backend/   # API y almacenamiento CSV
+└── docs/      # Guías y documentación técnica
 ```
 
 ## 🔌 API principal
@@ -47,10 +47,18 @@ La API está disponible en `http://localhost:3000` y expone las siguientes rutas
 ### 1. Backend
 
 ```bash
-cd backend/finanzas-api
+cd backend
 npm install
+cp .env.example .env
 npm run dev
 ```
+
+El backend necesita un archivo `.env` con estas variables:
+
+| Variable | Descripción | Valor de ejemplo |
+| --- | --- | --- |
+| `PORT` | Puerto en el que escucha el servidor Express | `3000` |
+| `MOVIMIENTOS_CSV` | Ruta al fichero CSV donde se guardan los movimientos | `./data/movimientos.csv` |
 
 ### 2. Frontend
 
@@ -68,7 +76,7 @@ Vite mostrará la dirección local desde la que abrir la aplicación.
 
 ```bash
 # Pruebas del backend
-cd backend/finanzas-api
+cd backend
 npm test
 
 # Build de producción del frontend
@@ -78,4 +86,4 @@ npm run build
 
 ## 📚 Documentación
 
-La arquitectura, las validaciones y el flujo de desarrollo se explican con más detalle en la [guía de desarrollo](docs/guia-desarrollo.md).
+La arquitectura, las validaciones y el flujo de desarrollo se explican con más detalle en la [guía de desarrollo](docs/guia.md).
